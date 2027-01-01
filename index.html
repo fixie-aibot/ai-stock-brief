@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI STOCK BRIEF v2.8.0 - 국내외 시장과 관심종목을 분석하는 텔레그램 주식 브리핑. 일봉 상대순위와 정량 판단 근거, AI 종합 판단을 제공합니다.">
+  <meta name="description" content="AI STOCK BRIEF v2.8.0 - 국내외 시장과 관심종목을 분석하는 텔레그램 주식 브리핑. 일봉 상대순위, 장중 관측, 정량 판단 근거와 AI 종합 판단을 제공합니다.">
   <meta name="theme-color" content="#0f172a">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://fixie-aibot.github.io/ai-stock-brief/">
@@ -11,7 +11,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="AI STOCK BRIEF">
   <meta property="og:title" content="AI STOCK BRIEF v2.8.0 | 국내외 주식 브리핑">
-  <meta property="og:description" content="정량 분석과 AI 해석을 결합한 주식 브리핑. 현재 운영 중인 분석 기준과 일봉·분봉 예측 연구를 구분해 소개합니다.">
+  <meta property="og:description" content="일봉 상대순위와 장중 분봉 관측, AI 해석을 결합한 주식 브리핑. 운영 기능과 예측 연구를 구분해 소개합니다.">
   <meta property="og:url" content="https://fixie-aibot.github.io/ai-stock-brief/">
   <title>AI STOCK BRIEF v2.8.0 | 국내외 주식 브리핑</title>
   <style>
@@ -37,7 +37,7 @@
   <section class="hero">
     <div class="hero-top"><div class="brand">AI STOCK BRIEF</div><div class="status">운영 v2.8.0 · 연구 v3.0.0</div></div>
     <h1>국내외 시장과 관심종목을 한 번에 정리하는 주식 브리핑 봇</h1>
-    <p>시장 흐름과 관심종목을 먼저 짧게 훑고, 필요한 종목만 버튼으로 상세 분석을 확인할 수 있도록 구성했습니다. Technical Edge·Risk·Confidence와 주요 기술지표는 Python 정량분석으로 계산하고, AI는 숫자를 반복하기보다 뉴스와 상대강도·추세의 맥락을 보조 설명합니다. v2.8.0에서는 기존 정량 신호에 일봉 Ridge 상대순위와 AI 종합 판단을 더했습니다.</p>
+    <p>시장 흐름과 관심종목을 먼저 짧게 훑고, 필요한 종목만 버튼으로 상세 분석을 확인할 수 있도록 구성했습니다. Technical Edge·Risk·Confidence와 주요 기술지표는 Python 정량분석으로 계산하고, AI는 숫자를 반복하기보다 뉴스와 상대강도·추세의 맥락을 보조 설명합니다. v2.8.0에서는 기존 정량 신호에 일봉 Ridge 상대순위와 장중 관측, AI 종합 판단을 더했습니다.</p>
     <div class="actions"><a class="btn btn-light" href="#guide">사용 방법</a><a class="btn btn-primary" href="https://t.me/crackuser_bot" target="_blank" rel="noopener noreferrer">텔레그램 봇 열기</a><a class="btn btn-soft" href="#manual">분석결과 읽는 법</a></div>
   </section>
 
@@ -50,7 +50,7 @@
     <p class="lead">정보를 많이 쌓기보다, 먼저 볼 것과 필요할 때 열어볼 것을 나눴습니다.</p>
     <div class="quick">
       <div class="q"><strong>시장 브리핑</strong><span>국내 시장 상태와 NASDAQ·SOX·원/달러 같은 핵심 해외지표를 우선 보여주고, VIX·원자재 등은 변동이 큰 경우 추가로 강조합니다.</span></div>
-      <div class="q"><strong>관심종목 분석</strong><span>메뉴의 <strong>📊 종목 분석</strong>에서 전체 관심종목 분석과 등록된 한 종목 빠른 분석을 선택할 수 있습니다. 결과의 종목 버튼을 누르면 새 메시지를 쌓지 않고 같은 화면에서 상세분석으로 전환합니다.</span></div>
+      <div class="q"><strong>관심종목 분석</strong><span>메뉴의 <strong>📊 종목 분석</strong>에서 전체 관심종목 분석과 등록된 한 종목 빠른 분석을 선택할 수 있습니다. 결과의 종목 버튼을 누르면 같은 화면에서 상세분석으로 전환합니다. 최근 5·15·30·60분 가격 변화와 거래량도 확인할 수 있습니다.</span></div>
       <div class="q"><strong>모닝 브리핑</strong><span>매일 아침 달라진 핵심과 고위험 종목을 먼저 정리하며, 종목 버튼으로 같은 화면에서 상세 상태를 확인할 수 있습니다.</span></div>
       <div class="q"><strong>장중 변화 감지</strong><span>정규장 중 중요한 Edge·Risk·RS·Trend 변화가 생기면 “왜 알림이 왔는지”를 첫 줄에서 확인할 수 있습니다. 사용자가 직접 켠 경우에만 발송됩니다.</span></div>
       <div class="q"><strong>뉴스 + AI 해석</strong><span>블로그·홍보성 추천 콘텐츠를 걸러내고 주요 언론·공식 출처를 우선합니다. 같은 사건을 다룬 중복 기사는 줄이고, AI는 화면에 이미 보이는 신호를 반복하기보다 의미 있는 맥락을 연결합니다.</span></div>
@@ -61,7 +61,7 @@
   <section class="card" id="history">
     <div class="dev-head"><div><h2>개발현황</h2><p class="lead">사용 중인 Production과 연구 중인 내용을 구분하면서, 실제로 체감할 수 있는 변화와 검증 계획을 함께 정리합니다.</p></div><div class="dev-hint">이전 버전 보기 →</div></div>
     <div class="dev-wrap" aria-label="AI STOCK BRIEF 개발현황"><div class="dev-row">
-      <div class="dev"><span class="badge badge-now">향후 계획</span><div class="dev-v">v3.0.0</div><strong>장중 분석 · 심층 브리핑</strong><p>분봉 연구 결과를 바탕으로 장중 시황과 뉴스, 정량 지표를 종합하는 분석 기능을 개발할 계획입니다.</p></div><div class="dev-arrow">←</div><div class="dev current"><span class="badge badge-now">현재</span><div class="dev-v">v2.8.0</div><strong>일봉 상대순위 · AI 종합 판단</strong><p>19,680건의 연구를 마치고 검토된 Ridge 순위를 서비스에 추가했습니다. 기존 정량 신호는 유지합니다.</p></div><div class="dev-arrow">←</div>
+      <div class="dev"><span class="badge badge-now">향후 계획</span><div class="dev-v">v3.0.0</div><strong>장중 분석 · 심층 브리핑</strong><p>장중 관측에 시황과 뉴스의 심층 해석을 더하고, 예측 모델은 실제 거래비용과 검증 결과를 바탕으로 개발할 계획입니다.</p></div><div class="dev-arrow">←</div><div class="dev current"><span class="badge badge-now">현재</span><div class="dev-v">v2.8.0</div><strong>일봉 상대순위 · 장중 관측</strong><p>Ridge 순위와 분봉 관측을 서비스에 추가했습니다. 기존 정량 신호는 유지하며 AI 종합 판단에서 두 정보를 함께 참고합니다.</p></div><div class="dev-arrow">←</div>
       <div class="dev"><div class="dev-v">v2.7.2</div><strong>UX · News · Stability · Live OOS</strong><p>현재 Production 점수 기준은 유지하면서 관심종목 탐색, 분석 이력, 뉴스 품질과 서비스 안정성을 개선했습니다. 실제 분석 결과는 Live OOS 방식으로 계속 추적합니다.</p></div><div class="dev-arrow">←</div>
       <div class="dev"><div class="dev-v">v2.7.1</div><strong>OOS Integrity &amp; KR RS60</strong><p>국내 종목의 60일 상대강도 계산과 Live OOS 추적 무결성을 보강했습니다.</p></div><div class="dev-arrow">←</div>
       <div class="dev"><div class="dev-v">v2.7</div><strong>Live OOS Validation</strong><p>실제 분석 시점의 결과를 저장하고 미래 5·20·60 거래일이 지난 뒤 성과를 확인하는 검증을 추가했습니다.</p></div><div class="dev-arrow">←</div>
@@ -78,18 +78,20 @@
     <div class="research-live">
       <div class="research-live-head"><div class="research-live-title">Historical Replay · 조정된 연구 목표</div><div class="research-live-meta">19,680 / 19,680 · 완료</div></div>
       <div class="research-track" role="progressbar" aria-label="조정된 Historical Replay 연구 목표" aria-valuemin="0" aria-valuemax="19680" aria-valuenow="19680"><span></span></div>
-      <div class="research-live-note">2027년 1월 2일 기준: 일봉 상대순위와 AI 종합 판단을 서비스에 추가했습니다. v3.0.0 장중 분석은 별도 연구 중입니다.</div>
+      <div class="research-live-note">2027년 1월 2일 기준: 일봉 상대순위, AI 종합 판단과 요청 시 장중 관측을 제공합니다. v3.0.0 장중 예측과 심층 분석은 연구·개발 단계입니다.</div>
       <div class="research-kpis"><div class="research-kpi"><strong>19,680건</strong><span>조정된 Replay 목표 완료</span></div><div class="research-kpi"><strong>801/805종목</strong><span>일봉 순위 데이터 확보</span></div><div class="research-kpi"><strong>5.15억 건</strong><span>확보한 과거·추가 분봉</span></div></div>
     </div>
 
     <details class="release-panel"><summary><span class="release-summary-title">버전별 업데이트 상세 보기</span><span class="release-summary-note">운영 버전은 실제 배포 시각, 개발 중인 버전은 작업 기록 시각별로 표시합니다.<br>새로운 버전 배포 시 서버 재가동을 위해 잠시 서비스가 중단될 수 있습니다.</span></summary><div class="release-content">
-      <div class="release"><div class="release-top"><span class="release-v">v2.8.0 · 현재</span><span class="release-title">일봉 상대순위와 AI 종합 판단</span></div><p>기존 Stage9 연구 목표를 19,680건으로 조정해 완료했습니다. 검토 결과를 바탕으로 Ridge의 5거래일 상대순위를 추가하고, 기존 Technical Edge·Risk·Confidence와 함께 제공하도록 개선했습니다.</p>
+      <div class="release"><div class="release-top"><span class="release-v">v2.8.0 · 현재</span><span class="release-title">일봉 상대순위, 장중 관측 및 AI 종합 판단</span></div><p>기존 Stage9 연구 목표를 19,680건으로 조정해 완료했습니다. 검토 결과를 바탕으로 Ridge의 5거래일 상대순위를 추가하고, 기존 Technical Edge·Risk·Confidence와 함께 제공하도록 개선했습니다.</p>
         <div class="release-date">2027.01.02</div>
         <div class="timeline">
+          <div class="t-item"><div class="t-head"><span class="t-time">06:03</span><span class="t-title">장중 관측 기능 추가</span></div><ul><li>종목 상세 화면에 최근 <strong>5·15·30·60분 가격 변화</strong>, 구간별 거래량, 60분 가격 범위 내 위치와 변동성을 표시합니다.</li><li>분석 요청 시 완료된 분봉을 조회하고, 휴장일에는 지난 거래일 기준임을 안내합니다. 자료가 없거나 조회가 지연돼도 기존 분석은 계속 제공됩니다.</li><li>AI 종합 판단에서도 분봉 관측을 참고합니다. 기존 매수·중립·매도 우위 신호와 Ridge 순위는 그대로 유지합니다.</li></ul></div>
+          <div class="t-item"><div class="t-head"><span class="t-time">04:31</span><span class="t-title">장중 예측 모델 추가 연구</span></div><ul><li>거래량과 시장 상황을 고려한 선별 조건 및 30·60·120분과 장 마감까지의 보유 구간을 비교했습니다.</li><li>거래비용을 고려했을 때 운영에 적용할 만한 예측 후보가 확인되지 않아, 실제 분봉 관측 기능을 먼저 적용하기로 했습니다.</li></ul></div>
           <div class="t-item"><div class="t-head"><span class="t-time">02:03</span><span class="t-title">종목별 순위 제공 개선</span></div><ul><li>순위 산출 대상인 종목에는 Ridge 순위와 기준일을 표시합니다. 대상 외 또는 데이터 불일치 종목은 기존 정량 신호를 제공합니다.</li><li>다른 종목의 데이터 부족 때문에 정상 종목의 순위까지 빠지지 않도록 개선했습니다.</li></ul></div>
           <div class="t-item"><div class="t-head"><span class="t-time">01:51</span><span class="t-title">AI 종합 판단 추가</span></div><ul><li>정량 판단의 근거와 주요 뉴스, 시장 상황을 연결해 해석합니다. 종목 상세 화면 마지막에 핵심 판단과 확인할 조건을 2~3문장으로 정리합니다.</li></ul></div>
           <div class="t-item"><div class="t-head"><span class="t-time">01:35</span><span class="t-title">일봉 순위 기능 운영 반영</span></div><ul><li>801종목의 최신 일봉 데이터로 5거래일 앞 상대순위를 계산합니다. 매 거래일 장 마감 후 데이터 갱신을 진행합니다.</li><li>기존 매수·중립·매도 우위 신호는 유지합니다. 상대순위는 수익률 보장이 아니라 추가 참고 정보입니다.</li></ul></div>
-          <div class="t-item"><div class="t-head"><span class="t-time">01:33</span><span class="t-title">장중 분봉 모델 1차 연구</span></div><ul><li>2021.12.22~2026.12.30 기간 약 5억 1,495만 건의 분봉을 확보했습니다. 학습용 특성 데이터 약 4,973만 행으로 5·15·30·60분 모델을 비교했습니다.</li><li>거래비용 반영 결과 수익성이 부족해 실제 장중 서비스에는 아직 적용하지 않았습니다. 신호 선별과 거래비용 절감 방안을 연구 중입니다.</li></ul></div>
+          <div class="t-item"><div class="t-head"><span class="t-time">01:33</span><span class="t-title">장중 분봉 모델 1차 연구</span></div><ul><li>2021.12.22~2026.12.30 기간 약 5억 1,495만 건의 분봉을 확보했습니다. 학습용 특성 데이터 약 4,973만 행으로 5·15·30·60분 모델을 비교했습니다.</li><li>거래비용 반영 결과 수익성이 부족해 장중 예측 모델의 서비스 적용을 보류했습니다.</li></ul></div>
         </div>
         <div class="release-date">2027.01.01</div>
         <div class="timeline">
@@ -149,15 +151,15 @@
 
   <section class="summary">
     <h2>현재 개발 방향</h2>
-    <p><strong>지금 제공하는 서비스</strong>는 기존 Technical Edge·Risk·Confidence 신호와 새 Ridge 일봉 상대순위를 함께 제공합니다. 분봉 모델은 연구 단계이며 운영 기능과 구분합니다.</p>
-    <p><strong>다음 단계</strong>는 일봉과 분봉을 연결한 장중 브리핑입니다. 5거래일 앞 종목 순위를 비교하는 일봉 연구에 더해, 분봉으로 장중 추세와 거래량 변화까지 파악하려 합니다. 시장의 방향이 바뀌거나 중요한 뉴스가 발생했을 때, 어떤 판단이 달라졌는지 더 빠르고 분명하게 설명하는 것이 목표입니다.</p>
+    <p><strong>지금 제공하는 서비스</strong>는 기존 Technical Edge·Risk·Confidence 신호, Ridge 일봉 상대순위와 요청 시 확인할 수 있는 장중 관측을 함께 제공합니다. 분봉 예측 모델은 연구 단계입니다.</p>
+    <p><strong>다음 단계</strong>는 장중 브리핑의 고도화입니다. 일봉의 상대순위와 분봉에서 확인한 실제 가격·거래량 변화를 함께 활용하고, 예측 성능은 앞으로 쌓이는 실제 데이터로 확인합니다. 시장의 방향이 바뀌거나 중요한 뉴스가 발생했을 때, 어떤 판단이 달라졌는지 더 빠르고 분명하게 설명하는 것이 목표입니다.</p>
     <p><strong>사용자 경험</strong>도 개선하고 있습니다. 분석 판단의 이유를 쉽게 설명하고, AI 종합 판단은 시황과 뉴스의 맥락 및 확인할 조건을 정리합니다. 연구 모델이나 예정 기능은 현재 제공 중인 기능과 구분해 안내합니다.</p>
   </section>
 
   <section class="card" id="next-analysis">
     <h2>일봉 모델 개선과 장중 분석 계획</h2>
-    <p class="lead">v2.8.0에서 일봉 상대순위를 추가했습니다. v3.0.0에서는 분봉을 활용한 장중 분석을 목표로 합니다.</p>
-    <p class="lead">Ridge 모델을 기존 분석 기준과 비교한 결과, 5거래일 이후의 종목별 수익률 순위를 더 잘 구분했습니다. 최근 75거래일의 비교에서도 Ridge가 기존 기준보다 높은 순위 예측력과 비용 반영 성과를 보였습니다. 분봉을 이용한 장중 분석 기능도 별도로 개발하고 있습니다.</p>
+    <p class="lead">v2.8.0에서 일봉 상대순위와 장중 관측을 제공합니다. v3.0.0에서는 장중 예측과 심층 브리핑을 목표로 합니다.</p>
+    <p class="lead">Ridge 모델을 기존 분석 기준과 비교한 결과, 5거래일 이후의 종목별 수익률 순위를 더 잘 구분했습니다. 최근 75거래일의 비교에서도 Ridge가 기존 기준보다 높은 순위 예측력과 비용 반영 성과를 보였습니다. 분봉 관측은 운영에 반영했으며, 장중 예측 모델은 별도로 연구하고 있습니다.</p>
     <div class="quick">
       <div class="q"><strong>38% → 82%</strong><span>190거래일 중 예측 순위와 이후 수익률의 상관이 양수였던 날이 두 배 이상 늘었습니다. 기존 72일에서 Ridge 156일로 증가했습니다.</span></div>
       <div class="q"><strong>+0.126</strong><span>같은 기간 평균 순위 상관계수(IC)의 개선 폭입니다. 기존 -0.033에서 Ridge 0.093으로 올라갔습니다.</span></div>
@@ -172,14 +174,14 @@
       <div class="q"><strong>-20.94% → -17.23%</strong><span>거래비용 0.1%를 적용한 비중복 5거래일 비교 구간의 최대 낙폭입니다.</span></div>
     </div>
     <p>과거 가격 차이가 확인된 44종목을 제외해도 수익률 개선 폭은 +1.17%p였습니다. 다만 거래비용이 0.25%이면 Ridge의 평균 순수익도 -0.04%로 낮아집니다. 수집 시점의 수정주가를 사용한 과거 재현 결과이며 실제 서비스 수익률은 아닙니다. 현재 서비스에는 기존 정량 신호를 유지하면서 Ridge 상대순위를 추가했습니다. 실제 분석 시점의 미래 성과는 별도로 확인할 예정입니다.</p>
-    <h3>개발 예정 기능</h3>
+    <h3>현재 기능 및 다음 개발 방향</h3>
     <div class="quick">
       <div class="q"><strong>1. 일봉 분석</strong><span>중기 추세, 상대강도, 거래량과 변동성을 바탕으로 5거래일 앞 종목 간 상대적인 매력을 비교합니다.</span></div>
-      <div class="q"><strong>2. 장중 분봉 분석</strong><span>장중 가격과 거래량을 실시간으로 수집해 Python으로 추세, 거래량 증가, 변동성을 계산합니다. 매수·매도 시점을 판단하는 모델 연구에 활용할 예정입니다.</span></div>
-      <div class="q"><strong>3. 시황·뉴스와 AI 해석</strong><span>정량 분석 결과에 시장 흐름과 관련 뉴스, 개별 기업의 사건을 종합해 매수 우위·중립·매도 우위의 이유와 반대 근거, 유의할 조건을 설명하는 방향으로 개발합니다.</span></div>
+      <div class="q"><strong>2. 장중 분봉 분석</strong><span>분석 요청 시 최근 완료된 분봉에서 가격 변화, 거래량과 변동성을 계산합니다. 시장이 닫혔거나 자료가 부족한 경우 그 기준 시점을 표시합니다. 이를 활용한 예측은 아직 연구 단계입니다.</span></div>
+      <div class="q"><strong>3. 시황·뉴스와 AI 해석</strong><span>정량 분석 결과와 시장 흐름, 관련 뉴스, 장중 관측을 함께 참고해 판단의 이유와 확인할 조건을 설명합니다. 향후 심층 브리핑으로 분석 범위를 넓힐 계획입니다.</span></div>
     </div>
-    <div class="notice violet"><strong>브리핑에 추가할 정보</strong><br>현재 매수 우위·중립·매도 우위 판단과 판단 근거, AI 종합 판단을 함께 안내합니다. 판단이 바뀐 경우 영향을 준 지표나 뉴스, 주의할 위험도 설명합니다. 분석 시각과 데이터 기준 시점을 표시하고, 근거가 부족하면 판단을 보류합니다.</div>
-    <p>위 내용은 개발 방향입니다. 장중 실시간 분석과 심층 브리핑은 추가 성능 평가를 거쳐 단계적으로 진행할 예정입니다. 자동 주문이나 수익을 보장하는 서비스는 아닙니다.</p>
+    <div class="notice violet"><strong>브리핑에서 확인할 정보</strong><br>현재 매수 우위·중립·매도 우위 판단과 판단 근거, AI 종합 판단을 함께 안내합니다. 판단이 바뀐 경우 영향을 준 지표나 뉴스, 주의할 위험도 설명합니다. 분석 시각과 데이터 기준 시점을 표시하고, 근거가 부족하면 판단을 보류합니다.</div>
+    <p>장중 관측은 현재 제공하는 기능이며, 장중 예측 모델과 심층 브리핑은 추가 성능 평가를 거쳐 단계적으로 진행할 예정입니다. 자동 주문이나 수익을 보장하는 서비스는 아닙니다.</p>
   </section>
 
   <section class="card" id="validation">
@@ -194,7 +196,7 @@
       <div class="q"><strong>Live OOS</strong><span>실제 사용자 분석 시점의 결과는 그대로 남기고, 미래 5·20·60거래일이 지난 뒤 실제 성과를 추가로 확인합니다.</span></div>
     </div>
     <div class="notice violet"><strong>일봉 모델 개선 (2027.01.02)</strong><br>조정된 19,680건 Replay 목표를 완료하고 Ridge 후보를 선정했습니다. <a href="#next-analysis">일봉 모델 비교 결과</a>에서 확인할 수 있듯이 과거 190거래일과 최근 75거래일의 재현 비교에서 순위 예측력과 비용 반영 성과가 기존 기준보다 개선됐습니다. 실제 분석 서비스에 순위를 추가했으며, 향후 실제 시점 성과를 별도로 확인할 계획입니다.</div>
-    <div class="notice warn"><strong>분봉 모델은 아직 서비스에 적용하지 않았습니다.</strong><br>일봉 Ridge는 상대순위 참고 정보로 제공하며 기존 정량 신호 자체를 변경하지 않았습니다. 과거 성과가 향후 결과를 보장하지 않으며, 연구 결과는 투자 권유가 아닙니다.</div>
+    <div class="notice warn"><strong>분봉 관측과 장중 예측은 구분합니다.</strong><br>완료된 분봉의 가격·거래량 변화는 현재 제공하지만, 장중 예측 모델은 아직 적용하지 않았습니다. 일봉 Ridge 역시 상대순위 참고 정보이며 기존 정량 신호는 유지합니다. 과거 성과가 향후 결과를 보장하지 않으며, 연구 결과는 투자 권유가 아닙니다.</div>
     <details class="more"><summary>Live OOS는 어떻게 읽나요?</summary><div>
       <p>분석 당시의 가격·Technical Edge·Risk·Confidence·상대강도 등 핵심 결과를 관측치로 저장한 뒤, 미래 5·20·60 거래일이 실제로 지난 시점에 성과를 붙입니다.</p>
       <p>Historical Replay는 이미 존재하는 과거 데이터를 이용해 “당시에도 같은 예측을 만들 수 있었는가”를 재현하는 연구이고, Live OOS는 실제 서비스에서 새롭게 발생하는 미래 데이터로 확인하는 검증입니다. 두 결과는 서로 구분해 관리합니다.</p>
