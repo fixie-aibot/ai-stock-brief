@@ -86,6 +86,8 @@
       <div class="release"><div class="release-top"><span class="release-v devnow">v2.8.0 · 개발 중</span><span class="release-title">일봉 예측모델 개선</span></div><p>기존 Stage9 연구 목표를 59,388건에서 19,680건으로 조정해 완료했습니다. Ridge와 Elastic Net 등을 비교한 결과 Ridge를 추가 평가 대상으로 선정했습니다. 현재 서비스는 v2.7.2 분석 기준을 유지합니다.</p>
         <div class="release-date">2027.01.01</div>
         <div class="timeline">
+          <div class="t-item"><div class="t-head"><span class="t-time">18:51</span><span class="t-title">최신 일봉 모델 비교 완료</span></div><ul><li>801종목, 75거래일의 재현 비교에서 Ridge가 기존 기준보다 상위 종목군 평균 수익률 <strong>+1.23%p</strong> 개선됐습니다.</li><li>거래비용 0.1% 반영 시 기존 -1.12%, Ridge +0.11%였으며, 높은 거래비용에서는 Ridge도 손실을 기록했습니다.</li><li>기존 모델은 유지하고 차기 모델의 병렬 분석 기능을 개발합니다.</li></ul></div>
+          <div class="t-item"><div class="t-head"><span class="t-time">16:59</span><span class="t-title">분봉 데이터 경량화 완료</span></div><ul><li>804종목, 약 4억 7,208만 개 분봉을 시간순으로 정리하고 Parquet 압축 형식으로 변환했습니다.</li><li>기존 약 81.9GB에서 2.85GB로 <strong>96.5% 절감</strong>했으며 이후 기간 분봉을 추가 수집 중입니다.</li></ul></div>
           <div class="t-item"><div class="t-head"><span class="t-time">16:38</span><span class="t-title">분봉 데이터 정리 및 압축</span></div><ul><li>기존 <strong>804종목</strong>의 분봉 데이터를 확보했습니다.</li><li>시간순으로 정리하고 Parquet 압축 형식으로 변환 중입니다. 변환 후 누락 기간의 분봉을 이어서 수집합니다.</li><li>향후 v3.0.0에서는 분봉으로 장중 추세와 거래량 변화, 매수·매도 시점을 분석할 계획입니다.</li></ul></div>
           <div class="t-item"><div class="t-head"><span class="t-time">16:32</span><span class="t-title">최신 일봉 수집 및 모델 비교 준비</span></div><ul><li><strong>805종목</strong>의 일별 가격·거래량과 시장 지수 데이터를 수집하기 시작했습니다.</li><li>기존 분석 기준과 Ridge의 순위 예측력, 거래비용 반영 성과 및 위험을 같은 조건에서 비교합니다.</li></ul></div>
           <div class="t-item"><div class="t-head"><span class="t-time">13:48</span><span class="t-title">종목 분석 이유와 AI 한줄평 개발</span></div><ul><li>정량 판단의 이유와 반대 근거를 설명하는 기능을 개발하고 테스트했습니다.</li><li>AI가 시황을 반영해 한줄평을 제공하도록 개발했습니다. 실제 서비스 반영은 아직 진행 전입니다.</li><li>고급 사용자 대상 심층 분석과 종목 탐색도 향후 개발 계획에 포함됩니다.</li></ul></div>
@@ -148,13 +150,21 @@
   <section class="card" id="next-analysis">
     <h2>일봉 모델 개선과 장중 분석 계획</h2>
     <p class="lead">v2.8.0에서는 일봉 모델 개선을, 이후 v3.0.0에서는 분봉을 활용한 장중 분석을 목표로 합니다.</p>
-    <p class="lead">Ridge 모델을 기존 분석 기준과 비교한 결과, 5거래일 이후의 종목별 수익률 순위를 더 잘 구분했습니다. 최근 데이터에서도 비슷한 성과를 보이는지 확인 중입니다. 분봉을 이용한 장중 분석 기능도 별도로 개발하고 있습니다.</p>
+    <p class="lead">Ridge 모델을 기존 분석 기준과 비교한 결과, 5거래일 이후의 종목별 수익률 순위를 더 잘 구분했습니다. 최근 75거래일의 비교에서도 Ridge가 기존 기준보다 높은 순위 예측력과 비용 반영 성과를 보였습니다. 분봉을 이용한 장중 분석 기능도 별도로 개발하고 있습니다.</p>
     <div class="quick">
       <div class="q"><strong>38% → 82%</strong><span>190거래일 중 예측 순위와 이후 수익률의 상관이 양수였던 날이 두 배 이상 늘었습니다. 기존 72일에서 Ridge 156일로 증가했습니다.</span></div>
       <div class="q"><strong>+0.126</strong><span>같은 기간 평균 순위 상관계수(IC)의 개선 폭입니다. 기존 -0.033에서 Ridge 0.093으로 올라갔습니다.</span></div>
       <div class="q"><strong>+0.76%p</strong><span>거래비용을 반영한 상위 종목군의 5거래일 평균 수익률 개선 폭입니다. 기존 -0.80%, Ridge -0.04%로 아직 두 수치 모두 음수였습니다.</span></div>
     </div>
-    <p>이 결과는 2022년 5월 26일부터 2023년 3월 2일까지의 별도 과거 비교 표본에서 확인한 상대적 개선입니다. 수익률 보장이나 매매 적중률을 뜻하지 않습니다. 선정한 Ridge 후보를 최신 805종목 데이터와 다시 비교하고 있으며, 현재 서비스에는 아직 적용하지 않았습니다.</p>
+    <p>이 결과는 2022년 5월 26일부터 2023년 3월 2일까지의 별도 과거 비교 표본에서 확인한 상대적 개선입니다. 수익률 보장이나 매매 적중률을 뜻하지 않습니다.</p>
+    <h3>최근 데이터 추가 비교 (2026.09.03~12.22)</h3>
+    <p>805종목 중 일봉을 확보한 801종목에서 75거래일, 총 60,018개 종목·거래일을 같은 조건으로 비교했습니다. 다음 거래일 시가에 진입해 5거래일 후 종가에 청산하는 가상 비교입니다.</p>
+    <div class="quick">
+      <div class="q"><strong>22일 → 64일</strong><span>75거래일 중 순위 상관계수(IC)가 양수였던 날입니다. 평균 IC도 기존 -0.045에서 Ridge +0.124로 개선됐습니다.</span></div>
+      <div class="q"><strong>+1.23%p</strong><span>상위 20% 종목군의 5거래일 평균 수익률 개선 폭입니다. 왕복 거래비용 0.1% 반영 시 기존 -1.12%, Ridge +0.11%였습니다.</span></div>
+      <div class="q"><strong>-20.94% → -17.23%</strong><span>거래비용 0.1%를 적용한 비중복 5거래일 비교 구간의 최대 낙폭입니다.</span></div>
+    </div>
+    <p>과거 가격 차이가 확인된 44종목을 제외해도 수익률 개선 폭은 +1.17%p였습니다. 다만 거래비용이 0.25%이면 Ridge의 평균 순수익도 -0.04%로 낮아집니다. 수집 시점의 수정주가를 사용한 과거 재현 결과이며 실제 서비스 수익률은 아닙니다. 현재 서비스에는 기존 모델을 유지하고, Ridge를 동일한 분석 환경에서 함께 평가할 수 있도록 개발 중입니다.</p>
     <h3>개발 예정 기능</h3>
     <div class="quick">
       <div class="q"><strong>1. 일봉 분석</strong><span>중기 추세, 상대강도, 거래량과 변동성을 바탕으로 5거래일 앞 종목 간 상대적인 매력을 비교합니다.</span></div>
@@ -176,7 +186,7 @@
       <div class="q"><strong>기간·시장환경 안정성</strong><span>특정 종목이나 특정 상승장에만 의존하지 않는지 연도·시장환경·주요 종목 영향과 결과의 안정성을 함께 검토합니다.</span></div>
       <div class="q"><strong>Live OOS</strong><span>실제 사용자 분석 시점의 결과는 그대로 남기고, 미래 5·20·60거래일이 지난 뒤 실제 성과를 추가로 확인합니다.</span></div>
     </div>
-    <div class="notice violet"><strong>차세대 일봉 모델 연구 (2027.01.01)</strong><br>조정된 19,680건 Replay 목표를 완료하고 Ridge 후보를 선정했습니다. <a href="#next-analysis">일봉 모델 비교 결과</a>에서 확인할 수 있듯이 과거 공통 표본의 순위 예측력과 비용 반영 성과가 기존 분석 기준보다 개선됐지만, 절대 수익성과 최근 데이터에서의 재현성을 추가 확인하고 있습니다.</div>
+    <div class="notice violet"><strong>차세대 일봉 모델 연구 (2027.01.01)</strong><br>조정된 19,680건 Replay 목표를 완료하고 Ridge 후보를 선정했습니다. <a href="#next-analysis">일봉 모델 비교 결과</a>에서 확인할 수 있듯이 과거 190거래일과 최근 75거래일의 재현 비교에서 순위 예측력과 비용 반영 성과가 기존 기준보다 개선됐습니다. 실제 분석 시점의 성과도 별도로 확인할 수 있도록 병렬 비교 기능을 개발 중입니다.</div>
     <div class="notice warn"><strong>연구 모델은 아직 서비스에 적용하지 않았습니다.</strong><br>현재 제공하는 점수와 판단 기준은 v2.7.2 그대로입니다. 과거 성과가 향후 결과를 보장하지 않으며, 연구 결과는 투자 권유가 아닙니다.</div>
     <details class="more"><summary>Live OOS는 어떻게 읽나요?</summary><div>
       <p>분석 당시의 가격·Technical Edge·Risk·Confidence·상대강도 등 핵심 결과를 관측치로 저장한 뒤, 미래 5·20·60 거래일이 실제로 지난 시점에 성과를 붙입니다.</p>
